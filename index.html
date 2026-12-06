@@ -8,13 +8,13 @@
 html,body{margin:0;height:100%;background:var(--bg)}
 body{display:flex;flex-direction:column;justify-content:center;padding:0 16px;font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Pretendard","Noto Sans KR",sans-serif;color:var(--ink)}
 #d{font-size:13px;color:var(--sub);letter-spacing:.02em}
-#t{font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:.02em}
+#t{font-size:40px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1;letter-spacing:.02em}
 #t .s{color:#2f7fd1}
 </style></head><body>
 <div id="d"></div><div id="t"></div>
 <script>
-const df=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',year:'numeric',month:'long',day:'numeric',weekday:'long'});
+const df=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',month:'long',day:'numeric',weekday:'long'});
 const tf=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false});
 function tick(){const n=new Date();document.getElementById('d').textContent=df.format(n);const [h,m,s]=tf.format(n).split(':');document.getElementById('t').innerHTML=h+':'+m+'<span class="s">:'+s+'</span>';}
-tick();setInterval(tick,1000);
+function loop(){tick();setTimeout(loop,1000-Date.now()%1000+5);}loop();
 </script></body></html>
